@@ -4,6 +4,7 @@
   "shabbat_times": {
     "erev_shabbat": {
       "mincha_gedola": "12:20",
+      "mincha_gedola_2": "13:30",
       "candle_lighting": "16:07",
       "tzeit_hakochavim": "16:56"
     },

@@ -259,6 +259,7 @@ padding:.6rem 0;
 }
 
 .time-item+.time-item{border-top:1px solid #f3efe6}
+.time-item[hidden]{display:none}
 
 .time-item>span:first-child{order:0;flex:0 1 auto;color:var(--muted)}
 
@@ -580,6 +581,11 @@ html{scroll-behavior:auto}
 <span id="mincha_gedola" class="time-value">--:--</span>
 </div>
 
+<div id="mincha_gedola_2-row" class="time-item" hidden>
+<span>מנחה גדולה נוספת</span>
+<span id="mincha_gedola_2" class="time-value">--:--</span>
+</div>
+
 <div class="time-item">
 <span>הדלקת נרות</span>
 <span id="candle_lighting" class="time-value highlight-time">--:--</span>
@@ -793,6 +799,9 @@ const day=data.shabbat_times.shabbat_day;
 const candles=erev.candle_lighting;
 
 setText("mincha_gedola",erev.mincha_gedola);
+/* מנחה גדולה נוספת מוצגת רק כשיש mincha_gedola_2 ב-data.json */
+setText("mincha_gedola_2",erev.mincha_gedola_2);
+document.getElementById("mincha_gedola_2-row").hidden=!erev.mincha_gedola_2;
 setText("candle_lighting",candles);
 setText("mincha_erev",addMinutes(candles,14));
 setText("tzeit_hakochavim",erev.tzeit_hakochavim);
