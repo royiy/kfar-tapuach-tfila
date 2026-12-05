@@ -1,17 +1,17 @@
 {
-  "shabbat_date": "2026-12-05",
-  "parsha": "וישב",
+  "shabbat_date": "2026-12-12",
+  "parsha": "מקץ",
   "shabbat_times": {
     "erev_shabbat": {
       "mincha_gedola": "12:20",
       "mincha_gedola_2": "13:30",
-      "candle_lighting": "16:07",
+      "candle_lighting": "16:08",
       "tzeit_hakochavim": "16:56"
     },
     "shabbat_day": {
       "mincha_gedola": "12:30",
-      "shkiya": "16:38",
-      "tzeit_shabbat": "17:14"
+      "shkiya": "16:39",
+      "tzeit_shabbat": "17:15"
     }
   },
   "weekday_times": {
