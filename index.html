@@ -753,9 +753,8 @@ html{scroll-behavior:auto}
 <a href="internal.html">אזור פנימי</a>
 </footer>
 
+<script src="current-week.js"></script>
 <script>
-
-const DATA_URL="data.json";
 
 function addMinutes(timeStr,mins){
 if(!timeStr)return"--:--";
@@ -787,8 +786,7 @@ return list.length;
 
 async function loadData(){
 
-const res=await fetch(DATA_URL+"?v="+Date.now());
-const data=await res.json();
+const{data}=await CurrentWeek.load();
 
 document.getElementById("parsha-title").textContent="זמני השבת - "+data.parsha;
 setText("hero-parsha",data.parsha);
@@ -831,6 +829,7 @@ setPills("weekday_arvit",weekday.arvit);
 
 loadData();
 setInterval(loadData,600000);
+CurrentWeek.onChange(loadData);
 
 </script>
 

@@ -307,6 +307,7 @@
         </footer>
     </div>
 
+    <script src="current-week.js"></script>
     <script>
         const DEFAULT_SHACHARIT_SHABBAT = '08:00';
         const DEFAULT_DRASHA_TITLE = 'דרשת הרב';
@@ -436,11 +437,11 @@
 
         /* ---------- בחירת שבת ----------
            כל שבת נשמרת בקובץ weeks/YYYY-MM-DD.json לפי תאריך השבת.
-           ברירת המחדל היא השבת שרשומה ב-shabbat_date של data.json (הקובץ של מסכי הטלוויזיה),
-           ואם אין שם תאריך – השבת הקרובה. לשבת זו, אם אין לה קובץ, נטען data.json.
+           ברירת המחדל היא השבת המוצגת במסכים (current-week.js): השבת הקרובה, ובשבת מ-18:00 – השבת שאחריה.
+           לשבת זו, אם אין לה קובץ, נטען data.json.
            data_next.json משמש לשבת שהתאריך שלה רשום בשדה shabbat_date. */
         let currentShabbat;
-        let defaultShabbat = upcomingShabbat();
+        let defaultShabbat = parseIso(CurrentWeek.targetShabbat());
         const hintHtml = document.getElementById('hint').innerHTML;
 
         function toIso(d) {
@@ -454,11 +455,6 @@
             const r = new Date(d);
             r.setDate(r.getDate() + n);
             return r;
-        }
-        function upcomingShabbat() {
-            const d = new Date();
-            d.setHours(0, 0, 0, 0);
-            return addDays(d, (6 - d.getDay() + 7) % 7);
         }
         function gematria(n) {
             const letters = [[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
@@ -538,11 +534,7 @@
             updateNav();
         }
 
-        (async () => {
-            const current = await fetchJson('./data.json');
-            defaultShabbat = parseIso(current && current.shabbat_date) || defaultShabbat;
-            loadWeek(parseIso(new URLSearchParams(location.search).get('shabbat')) || defaultShabbat);
-        })();
+        loadWeek(parseIso(new URLSearchParams(location.search).get('shabbat')) || defaultShabbat);
     </script>
 </body>
 </html>

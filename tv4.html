@@ -355,6 +355,7 @@
 
     <!-- המסך המתחלף הוסר; נשמר המסך הראשי בלבד -->
 
+    <script src="current-week.js"></script>
     <script>
         const names = ['שלמה זלמן בן מרדכי אלעזר הלוי', 'רחל בת יוסף הכהן', 'סעדיה בן יחיא', 'עוואד בן יחיא', 'טרנג\'ה בת חביבה'];
         let nameIndex = 0;
@@ -362,10 +363,10 @@
 
         async function loadDataFromJson() {
             try {
-                const response = await fetch('./data.json?v=' + Date.now(), {cache: 'no-store'});
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                // השבת נבחרת לפי השעון המתוקן, כדי שהמעבר יקרה ב-18:00 גם אם שעון הטלוויזיה שגוי
+                const { data, response } = await CurrentWeek.load(Date.now() + clockOffsetMs);
                 syncClockFromResponse(response);
-                jsonData = await response.json();
+                jsonData = data;
                 console.log('Data loaded successfully:', jsonData);
                 updatePageFromData();
             } catch (error) {
@@ -593,6 +594,7 @@
 
         loadDataFromJson();
         setInterval(loadDataFromJson, 300000);
+        CurrentWeek.onChange(loadDataFromJson, () => Date.now() + clockOffsetMs);
 
         setInterval(updateClock, 1000);
         setInterval(updateMemorial, 5000);
